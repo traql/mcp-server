@@ -94,11 +94,11 @@ Sign up at [app.traql.io](https://app.traql.io/signup), confirm your email —
 free checks are included — and issue a key under **API keys**. The secret is
 shown once; it can be rotated or revoked at any time.
 
-Without a key the server still runs, on the keyless tier: the hosted API serves
-**3 free checks per IP per day** so you can try it immediately, then asks for
-per-call payment over [x402](https://x402.org). Keyless responses are also
-coarser — a single reason phrase instead of itemized signals — and rate limits
-are tighter. For anything beyond a first look, set a key.
+Without a key the server runs on the keyless tier: on the hosted API every call
+is payment-gated over [x402](https://x402.org) (and this stdio server does not
+carry an x402 wallet). Keyless responses are also coarser — a single reason
+phrase instead of itemized signals — and rate limits are tighter. Set
+`TRAQL_API_KEY` to use your 3 free signup checks and account balance.
 
 ## Configuration
 

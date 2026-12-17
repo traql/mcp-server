@@ -3,7 +3,7 @@
   "name": "io.traql/mcp-server",
   "title": "traql",
   "description": "AML risk scoring for crypto addresses and transactions on Ethereum, BSC, TRON, TON, Bitcoin",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://traql.io",
   "repository": {
     "url": "https://github.com/traql/mcp-server",
@@ -14,14 +14,14 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@traql/mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "TRAQL_API_KEY",
-          "description": "API key from https://app.traql.io. Without it the server runs on the keyless tier: a coarse verdict, 3 free checks per IP per day, then payment-gated on the hosted API.",
+          "description": "API key from https://app.traql.io (3 free checks on signup). Without it the hosted API requires per-call x402 payment and returns a coarse verdict.",
           "isRequired": false,
           "isSecret": true
         },

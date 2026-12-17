@@ -151,8 +151,8 @@ export class TraqlClient {
         code: "payment_required",
         status,
         message: price
-          ? `the free keyless allowance for this IP is used up; further calls cost ${price} in USDC on ${accept?.network ?? "base"}`
-          : "the free keyless allowance for this IP is used up and further calls are payment-gated",
+          ? `keyless API calls require payment (${price} in USDC on ${accept?.network ?? "base"} via x402)`
+          : "keyless API calls are payment-gated via x402",
         hint: `Set TRAQL_API_KEY to use an account balance instead — sign up at ${DASHBOARD}/signup for free checks. Paying per call requires an x402-capable wallet, which this server does not carry.`,
       });
     }

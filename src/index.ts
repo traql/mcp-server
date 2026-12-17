@@ -15,9 +15,10 @@ Speaks the Model Context Protocol over stdio; run it from an MCP client
 rather than directly.
 
 Environment:
-  TRAQL_API_KEY     API key from https://app.traql.io. Without it the server
-                    falls back to the keyless tier: a coarse verdict, 3 free
-                    checks per day, then payment-gated on the hosted API.
+  TRAQL_API_KEY     API key from https://app.traql.io (3 free checks on signup).
+                    Without it the server falls back to the keyless tier, which
+                    is payment-gated via x402 on the hosted API and returns a
+                    coarse verdict.
   TRAQL_API_URL     Base URL of the API. Defaults to ${DEFAULT_BASE_URL}.
                     Point it at your own deployment if you self-host.
   TRAQL_TIMEOUT_MS  Per-request timeout in milliseconds. Defaults to ${DEFAULT_TIMEOUT_MS}.
@@ -48,7 +49,7 @@ async function main(): Promise<void> {
   if (!client.hasApiKey) {
     // stderr only: stdout carries the protocol stream.
     console.error(
-      "traql-mcp: TRAQL_API_KEY is not set — running on the keyless tier. The hosted API allows 3 free checks a day from your IP and returns a coarse verdict without itemized reasons; beyond that it asks for payment. Get a key at https://app.traql.io.",
+      "traql-mcp: TRAQL_API_KEY is not set — running on the keyless tier. The hosted API requires per-call x402 payment without a key (and returns a coarse verdict without itemized reasons). Get a key with 3 free checks at https://app.traql.io/signup.",
     );
   }
 
