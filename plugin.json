@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "traql",
-  "version": "0.1.1",
-  "description": "AML risk scoring for crypto addresses and transactions on Ethereum, BSC, TRON, TON and Bitcoin.",
+  "version": "0.2.0",
+  "description": "AML risk scoring for crypto addresses and transactions across 10 chains (Ethereum, BSC, Arbitrum, Base, Polygon, Optimism, Avalanche, TRON, TON and Bitcoin).",
   "author": {
     "name": "traql",
     "url": "https://traql.io"
