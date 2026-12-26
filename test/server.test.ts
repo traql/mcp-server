@@ -18,10 +18,13 @@ describe("buildScreenRequest", () => {
     expect((result as { error: string }).error).toContain("Ambiguous");
   });
 
-  it("rejects by-hash screening on a chain that does not support it", () => {
-    const result = buildScreenRequest({ chain: "bitcoin", tx_hash: "abc" });
-    expect("error" in result).toBe(true);
-    expect((result as { error: string }).error).toContain("not supported");
+  it("builds a by-hash request on bitcoin and L2 chains", () => {
+    expect(buildScreenRequest({ chain: "bitcoin", tx_hash: "abc" })).toEqual({
+      value: { chain: "bitcoin", tx_hash: "abc" },
+    });
+    expect(buildScreenRequest({ chain: "arbitrum", tx_hash: "0xabc" })).toEqual({
+      value: { chain: "arbitrum", tx_hash: "0xabc" },
+    });
   });
 
   it("rejects from without to as missing arguments", () => {
@@ -129,19 +132,17 @@ describe("createServer (integration)", () => {
     expect(content[0]?.text).toContain("unauthorized");
   });
 
-  it("screen_transaction rejects tx_hash on bitcoin locally, without calling fetch", async () => {
+  it("screen_transaction accepts tx_hash on bitcoin and forwards to API", async () => {
     const fetchImpl = vi.fn(async () => jsonResponse(checkResponseBody()));
     const { client } = await connect(fetchImpl);
 
     const result = await client.callTool({
       name: "screen_transaction",
-      arguments: { chain: "bitcoin", tx_hash: "abc" },
+      arguments: { chain: "bitcoin", tx_hash: "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b" },
     });
 
-    expect(result.isError).toBe(true);
-    const content = result.content as Array<{ type: string; text: string }>;
-    expect(content[0]?.text).toContain("not supported");
-    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(result.isError).not.toBe(true);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
   it("rejects an invalid chain at the input-schema level", async () => {
@@ -153,7 +154,7 @@ describe("createServer (integration)", () => {
     // that as a CallToolResult with isError: true (not a rejected promise).
     const result = await client.callTool({
       name: "check_address",
-      arguments: { chain: "polygon", address: "0xabc" },
+      arguments: { chain: "solana", address: "0xabc" },
     });
 
     expect(result.isError).toBe(true);

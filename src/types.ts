@@ -1,7 +1,18 @@
 import { z } from "zod";
 
 /** Blockchains traql can score. Mirrors the `Chain` enum in the traql OpenAPI spec. */
-export const CHAINS = ["ethereum", "bsc", "tron", "ton", "bitcoin"] as const;
+export const CHAINS = [
+  "ethereum",
+  "bsc",
+  "arbitrum",
+  "base",
+  "polygon",
+  "optimism",
+  "avalanche",
+  "tron",
+  "ton",
+  "bitcoin",
+] as const;
 export type Chain = (typeof CHAINS)[number];
 
 /** Risk bands the score maps onto. */
@@ -9,7 +20,7 @@ export const BANDS = ["clean", "low", "elevated", "high", "critical"] as const;
 export type Band = (typeof BANDS)[number];
 
 /** Chains for which the API can screen an already-broadcast transaction by hash. */
-export const BY_HASH_CHAINS: readonly Chain[] = ["ethereum", "bsc", "tron", "ton"];
+export const BY_HASH_CHAINS: readonly Chain[] = CHAINS;
 
 const chainField = z
   .enum(CHAINS)
@@ -23,7 +34,7 @@ export const checkAddressInput = {
     .trim()
     .min(1)
     .describe(
-      "Address in the chain's native format: 0x-hex for ethereum and bsc, base58 starting with T for tron, EQ/UQ for ton, and legacy or bech32 for bitcoin.",
+      "Address in the chain's native format: 0x-hex for EVM chains (ethereum, bsc, arbitrum, base, polygon, optimism, avalanche), base58 starting with T for tron, EQ/UQ for ton, and legacy or bech32 for bitcoin.",
     ),
 };
 
@@ -36,7 +47,7 @@ export const screenTransactionInput = {
     .min(1)
     .optional()
     .describe(
-      "Hash of an already-broadcast transaction. Mutually exclusive with `from`/`to`. Supported on ethereum, bsc, tron and ton only.",
+      "Hash of an already-broadcast transaction. Mutually exclusive with `from`/`to`. Supported on all 10 chains.",
     ),
   from: z
     .string()

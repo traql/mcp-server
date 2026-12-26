@@ -30,8 +30,9 @@ Computed at 2026-08-23T11:42:49Z.
 ```
 
 Backed by [traql](https://traql.io): OFAC SDN, UK OFSI, EU and UN sanctions
-lists, Tether/Circle freeze events, curated hack and mixer attributions, and
-counterparty exposure analysis across **Ethereum, BSC, TRON, TON and Bitcoin**.
+lists, Tether USDT and Circle USDC freeze events, curated hack and mixer
+attributions, and counterparty exposure analysis across **Ethereum, BSC,
+Arbitrum, Base, Polygon, Optimism, Avalanche, TRON, TON and Bitcoin**.
 
 ## Quick start
 
@@ -116,7 +117,7 @@ Scores a single address.
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
-| `chain` | `ethereum` \| `bsc` \| `tron` \| `ton` \| `bitcoin` | yes | Network the address belongs to. |
+| `chain` | `ethereum` \| `bsc` \| `arbitrum` \| `base` \| `polygon` \| `optimism` \| `avalanche` \| `tron` \| `ton` \| `bitcoin` | yes | Network the address belongs to. |
 | `address` | string | yes | Address in the chain's native format. |
 
 ### `screen_transaction`
@@ -126,7 +127,7 @@ Scores both sides of a transfer, in one of two modes:
 - **Pre-flight** — pass `from` and `to` (optionally `amount` and `asset`) to
   screen a transfer before broadcasting it. Works on every supported chain.
 - **By hash** — pass `tx_hash` alone to look up a transaction that is already
-  on-chain. Supported on Ethereum, BSC, TRON and TON.
+  on-chain. Supported on all 10 chains.
 
 | Argument | Type | Required | Description |
 | --- | --- | --- | --- |
