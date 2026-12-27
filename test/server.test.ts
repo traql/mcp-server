@@ -18,12 +18,15 @@ describe("buildScreenRequest", () => {
     expect((result as { error: string }).error).toContain("Ambiguous");
   });
 
-  it("builds a by-hash request on bitcoin and L2 chains", () => {
+  it("builds a by-hash request on bitcoin, solana and L2 chains", () => {
     expect(buildScreenRequest({ chain: "bitcoin", tx_hash: "abc" })).toEqual({
       value: { chain: "bitcoin", tx_hash: "abc" },
     });
     expect(buildScreenRequest({ chain: "arbitrum", tx_hash: "0xabc" })).toEqual({
       value: { chain: "arbitrum", tx_hash: "0xabc" },
+    });
+    expect(buildScreenRequest({ chain: "solana", tx_hash: "5VERsig" })).toEqual({
+      value: { chain: "solana", tx_hash: "5VERsig" },
     });
   });
 
@@ -154,7 +157,7 @@ describe("createServer (integration)", () => {
     // that as a CallToolResult with isError: true (not a rejected promise).
     const result = await client.callTool({
       name: "check_address",
-      arguments: { chain: "solana", address: "0xabc" },
+      arguments: { chain: "cardano", address: "addr1abc" },
     });
 
     expect(result.isError).toBe(true);

@@ -1,8 +1,8 @@
 {
   "name": "@traql/mcp",
   "mcpName": "io.traql/mcp-server",
-  "version": "0.2.0",
-  "description": "MCP server for traql — AML risk scoring for crypto addresses and transactions across 10 chains (Ethereum, BSC, Arbitrum, Base, Polygon, Optimism, Avalanche, TRON, TON and Bitcoin).",
+  "version": "0.3.0",
+  "description": "MCP server for traql — AML risk scoring for crypto addresses and transactions across 11 chains (Ethereum, BSC, Arbitrum, Base, Polygon, Optimism, Avalanche, TRON, TON, Bitcoin and Solana).",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -42,6 +42,7 @@
     "optimism",
     "avalanche",
     "bitcoin",
+    "solana",
     "tron",
     "ton",
     "wallet-screening",

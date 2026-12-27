@@ -12,6 +12,7 @@ export const CHAINS = [
   "tron",
   "ton",
   "bitcoin",
+  "solana",
 ] as const;
 export type Chain = (typeof CHAINS)[number];
 
@@ -34,7 +35,7 @@ export const checkAddressInput = {
     .trim()
     .min(1)
     .describe(
-      "Address in the chain's native format: 0x-hex for EVM chains (ethereum, bsc, arbitrum, base, polygon, optimism, avalanche), base58 starting with T for tron, EQ/UQ for ton, and legacy or bech32 for bitcoin.",
+      "Address in the chain's native format: 0x-hex for EVM chains (ethereum, bsc, arbitrum, base, polygon, optimism, avalanche), base58 starting with T for tron, EQ/UQ for ton, legacy or bech32 for bitcoin, and 32-byte base58 for solana.",
     ),
 };
 
@@ -47,7 +48,7 @@ export const screenTransactionInput = {
     .min(1)
     .optional()
     .describe(
-      "Hash of an already-broadcast transaction. Mutually exclusive with `from`/`to`. Supported on all 10 chains.",
+      "Hash or signature of an already-broadcast transaction. Mutually exclusive with `from`/`to`. Supported on all 11 chains.",
     ),
   from: z
     .string()
