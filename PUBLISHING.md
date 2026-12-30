@@ -72,9 +72,10 @@ submission.
 Suggested one-liner for submissions:
 
 > **traql** — AML risk scoring for crypto addresses and transactions. Screens
-> against OFAC, UK, EU and UN sanctions lists, issuer freeze events, mixers and
-> known hacks across Ethereum, BSC, TRON, TON and Bitcoin, returning a 0–100
-> score with itemized, sourced reasons.
+> against OFAC, UK, EU and UN sanctions lists, issuer freeze events (Tether USDT,
+> Circle USDC and Solana SPL), mixers and known hacks across 11 networks
+> (Ethereum, BSC, Arbitrum, Base, Polygon, Optimism, Avalanche, TRON, TON,
+> Bitcoin and Solana), returning a 0–100 score with itemized, sourced reasons.
 
 ## 4. Release
 
